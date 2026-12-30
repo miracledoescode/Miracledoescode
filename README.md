@@ -1,9 +1,9 @@
 <a href="https://miracledoescode.github.io">
 <picture>
-<source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="https://raw.githubusercontent.com/miracledoescode/Miracledoescode/motion-test/hero-dark-small.svg?v=3" />
-<source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/miracledoescode/Miracledoescode/motion-test/hero-light-small.svg?v=3" />
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miracledoescode/Miracledoescode/motion-test/hero-dark.svg?v=3" />
-<img src="https://raw.githubusercontent.com/miracledoescode/Miracledoescode/motion-test/hero-light.svg?v=3" width="100%" alt="I build AI agents for everyday life. I’m Miracle, a previous CS and a current SWE student and applied AI engineer. I build tools that fit into apps I already use. Latch keeps my books over Telegram. Loopz: brain dump in, one task out." />
+<source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="https://raw.githubusercontent.com/miracledoescode/Miracledoescode/motion-test/face-dark-small.svg" />
+<source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/miracledoescode/Miracledoescode/motion-test/face-light-small.svg" />
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miracledoescode/Miracledoescode/motion-test/face-dark.svg" />
+<img src="https://raw.githubusercontent.com/miracledoescode/Miracledoescode/motion-test/face-light.svg" width="100%" alt="I build AI agents for everyday life. I’m Miracle, a former CS student and a current SWE student and applied AI engineer. I build tools that fit into apps I already use." />
 </picture>
 </a>
 
