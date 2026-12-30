@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+<foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" id="r" style="font:14px monospace;padding:16px;min-height:100vh;box-sizing:border-box"><div id="pic"></div><pre id="o">measuring</pre></div></foreignObject>
+<script><![CDATA[
+const q=new URLSearchParams(location.search),r=document.getElementById('r'),o=document.getElementById('o'),p=document.getElementById('pic');
+const dark=q.get('t')!=='light',small=q.has('small');r.style.background=dark?'#0d1117':'#fff';r.style.color=dark?'#eee':'#111';
+const H='http://www.w3.org/1999/xhtml';
+const wait=ms=>new Promise(f=>setTimeout(f,ms));
+async function show(src){p.textContent='';if(!src)return;const i=document.createElementNS(H,'img');i.style.width=small?'360px':'842px';i.style.display='block';const t=performance.now();const d=new Promise((a,b)=>{i.onload=a;i.onerror=b});i.src=src;p.append(i);await d;return Math.round(performance.now()-t)}
+function run(ms){return new Promise(done=>{const g=[];let a,l;requestAnimationFrame(function f(t){if(!a){a=l=t}else{g.push(t-l);l=t}if(t-a<ms)requestAnimationFrame(f);else{g.sort((x,y)=>x-y);const c=k=>g[Math.min(g.length-1,Math.floor(g.length*k))].toFixed(1);done(`fps ${(g.length*1000/(l-a)).toFixed(1)}  median ${c(.5)}ms  p95 ${c(.95)}  p99 ${c(.99)}  worst ${c(1)}  over 25ms: ${g.filter(x=>x>25).length}/${g.length}  over 50ms: ${g.filter(x=>x>50).length}`)}})})}
+(async()=>{let s='cores '+navigator.hardwareConcurrency+'  dpr '+devicePixelRatio+'  '+innerWidth+'px\n';o.textContent=s;
+const n=dark?'dark':'light',list=[['empty page',''],['still teapot',dark&&!small?'still.svg':''],['turning teapot',`hero-${n}${small?'-small':''}.svg`],['old black hole',q.has('hole')?'hole.svg':''],['turning again',`hero-${n}${small?'-small':''}.svg`]];
+for(const [k,u] of list){if(!u&&k!=='empty page')continue;let e='';try{const m=await show(u);if(m!=null)e=` (loaded ${m}ms)`}catch(x){s+=k+': failed to load\n';continue}await wait(1500);s+=k+e+'\n  '+await run(8000)+'\n';o.textContent=s}
+s+='DONE';o.textContent=s})();
+]]></script></svg>
